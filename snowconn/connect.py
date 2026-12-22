@@ -16,7 +16,7 @@ import json
 import logging
 import warnings
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Callable, Iterable, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 import snowflake.connector
 
@@ -30,6 +30,8 @@ from snowconn.connection_builder import (
 
 
 if TYPE_CHECKING:
+    from collections.abc import Callable, Iterable
+
     import pandas as pd
     from snowflake.connector import SnowflakeConnection
     from sqlalchemy.engine.base import Connection, Engine
@@ -288,7 +290,7 @@ class SnowConn:
         return [
             {
                 key: json.loads(value) if key in to_parse and value is not None else value
-                for key, value in entry.items()  # type: ignore
+                for key, value in entry.items()
             }
             for entry in results  # type: ignore
         ]
