@@ -1,17 +1,17 @@
 [project]
 name = "snowconn"
-version = "3.14.2"
+version = "4.0.0"
 description = "Python utilities for connection to the Snowflake data warehouse"
 authors = [{ name = "Daltix NV", email = "snowconn@daltix.com" }]
 maintainers = [{ name = "Daltix NV", email = "snowconn@daltix.com" }]
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.8"
+requires-python = ">=3.11"
 dependencies = [
-    "snowflake-connector-python>=3.0.4,<3.14",
-    "snowflake-sqlalchemy>=1.4.7,<1.8",
-    "sqlalchemy",
-    "cryptography>=41,<42",
+    "snowflake-connector-python>=4.8.1,<5",
+    "snowflake-sqlalchemy>=1.11.0,<2",
+    "sqlalchemy>=1.4.19,<2.1",
+    "cryptography>=48.0.1",
 ]
 
 [project.urls]
@@ -23,14 +23,14 @@ License = "https://github.com/daltix/snowconn/blob/master/LICENSE.md"
 
 [project.optional-dependencies]
 pandas = [
-    "snowflake-connector-python[pandas]>=3.0.4,<3.14",
+    "snowflake-connector-python[pandas]>=4.8.1,<5",
     "pandas",
 ]
 storage = [
-    "snowflake-connector-python[secure-local-storage]>=3.0.4,<3.14",
+    "snowflake-connector-python[secure-local-storage]>=4.8.1,<5",
 ]
 all = [
-    "snowflake-connector-python[pandas,secure-local-storage]>=3.0.4,<3.14",
+    "snowflake-connector-python[pandas,secure-local-storage]>=4.8.1,<5",
     "boto3",
 ]
 
@@ -106,6 +106,7 @@ ignore = [
     "E501",   # line length regulated by formatter
     "PT011",  # pytest.raises({exception}) is too broad, set the match parameter or use a more specific exception
     "TID252", # Prefer absolute imports over relative imports - we have complex package layouts, so it's good to have relative imports
+    "PLR0917", # Too many positional arguments - public API signatures, changing them would break callers
 
     "D105", # Missing docstring in magic method
     "D107", # Missing docstring in __init__

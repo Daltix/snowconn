@@ -432,6 +432,15 @@ class TestCreateSnowflakeSaEngine:
         ):
             create_snowflake_sa_engine(creds)
 
+    def test_create_engine_loads_snowflake_dialect(self):
+        """Engine creation is lazy, so this loads the real dialect without connecting."""
+        creds = {"account": "test_account", "user": "test_user"}
+
+        engine = create_snowflake_sa_engine(creds)
+
+        assert engine.dialect.name == "snowflake"
+        engine.dispose()
+
 
 class TestIntegration:
     """Integration tests combining multiple functions."""

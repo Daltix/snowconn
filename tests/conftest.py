@@ -5,10 +5,14 @@ from __future__ import annotations
 import json
 import tempfile
 from pathlib import Path
-from typing import Any, Callable, Generator
+from typing import TYPE_CHECKING, Any
 from unittest.mock import Mock
 
 import pytest
+
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Generator
 
 
 @pytest.fixture
